@@ -1,4 +1,4 @@
-# 🩺 Medical Literature RAG
+#  Medical  RAG Benchmark
 
 [![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688.svg)](https://fastapi.tiangolo.com)
@@ -12,7 +12,7 @@ A research-grade Retrieval-Augmented Generation (RAG) system for medical literat
 
 ---
 
-## 📸 System Screenshots
+## System Screenshots
 
 ### Indexing UI
 ![Indexing UI](results/indexing.PNG)
@@ -22,22 +22,22 @@ A research-grade Retrieval-Augmented Generation (RAG) system for medical literat
 
 ---
 
-## ✨ Features
+##  Features
 
-- ✅ **PDF ingestion** with de-hyphenation and column correction
-- ✅ **Page-aware citations** tracking back to exact source pages
-- ✅ **Token-aware chunking** (512 tokens + 50 overlap)
-- ✅ **Three embedding models** tested side-by-side
-- ✅ **Qdrant vector database** using independent model collections
-- ✅ **Citation-aware generation** using a local Qwen3 8B Instruct model
-- ✅ **RAGAS evaluation** pipeline built-in
-- ✅ **Automatic benchmark reports** with generated charts
-- ✅ **Streamlit dashboard** for interactive querying
-- ✅ **FastAPI backend** for scalable deployment
+-  **PDF ingestion** with de-hyphenation and column correction
+-  **Page-aware citations** tracking back to exact source pages
+- **Token-aware chunking** (512 tokens + 50 overlap)
+- **Three embedding models** tested side-by-side
+- **Qdrant vector database** using independent model collections
+-  **Citation-aware generation** using a local Qwen3 8B Instruct model
+-  **RAGAS evaluation** pipeline built-in
+-  **Automatic benchmark reports** with generated charts
+- **Streamlit dashboard** for interactive querying
+- **FastAPI backend** for scalable deployment
 
 ---
 
-## 🤔 Why this project?
+##  Why this project?
 
 Medical RAG systems require extremely high factual accuracy, where hallucinations can be dangerous. 
 
@@ -45,9 +45,9 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 🔬 Research Question
+## Research Question
 
-**How do different embedding models influence retrieval quality and answer faithfulness in a medical literature RAG system?**
+How do different embedding models influence retrieval quality and answer faithfulness in a medical literature RAG system?
 
 - **Independent Variable:** Embedding Model (BAAI/bge-large, intfloat/e5-large, all-MiniLM-L6-v2)
 - **Dependent Variables:** 
@@ -58,7 +58,7 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - **Frontend:** Streamlit
 - **Backend:** FastAPI
@@ -72,7 +72,7 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 🏗 System Architecture
+## System Architecture
 
 ### Pipeline Flow
 
@@ -102,7 +102,7 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 🔌 API Endpoints
+## API Endpoints
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
@@ -112,7 +112,7 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 - **`backend/`** — FastAPI application, routes, and core RAG pipeline services.
 - **`frontend/`** — Streamlit dashboard for UI interaction.
@@ -122,7 +122,7 @@ This project investigates whether larger embedding models improve retrieval qual
 
 ---
 
-## 🚀 Installation & Running
+##  Installation & Running
 
 ### 1. Install Dependencies
 ```bash
@@ -150,7 +150,7 @@ streamlit run frontend/streamlit_app.py
 
 ---
 
-## 📊 Benchmark Results
+##  Benchmark Results
 
 ### The Narrative
 1. **Hypothesis:** Larger 1024-d models will outperform the smaller 384-d model on highly technical medical retrieval.
@@ -168,14 +168,14 @@ streamlit run frontend/streamlit_app.py
 | all-MiniLM-L6-v2 | 0.42 | 0.42 | **0.50** | 0.58 |
 
 ### Key Findings
-- 🥇 **Largest Recall:** `intfloat/e5-large-v2` achieved the highest Recall@5 (0.44).
-- 🥇 **Most Faithful:** `intfloat/e5-large-v2` and `bge-large-en-v1.5` tied for highest faithfulness (0.50).
-- 📉 **Highest Hallucination:** `all-MiniLM-L6-v2` produced the highest hallucination rate (0.58).
+-  **Largest Recall:** `intfloat/e5-large-v2` achieved the highest Recall@5 (0.44).
+- **Most Faithful:** `intfloat/e5-large-v2` and `bge-large-en-v1.5` tied for highest faithfulness (0.50).
+- **Highest Hallucination:** `all-MiniLM-L6-v2` produced the highest hallucination rate (0.58).
 - **Conclusion:** Holding the LLM fixed successfully isolated the effect of embeddings. Larger embedding models consistently retrieve more relevant medical evidence, directly reducing downstream hallucinations.
 
 ---
 
-## 🔮 Future Work
+##  Future Work
 
 - [ ] Hybrid retrieval (BM25 + Dense)
 - [ ] Cross-Encoder reranking
@@ -188,7 +188,7 @@ streamlit run frontend/streamlit_app.py
 
 ---
 
-## ⚠️ Limitations
+##  Limitations
 
 - Evaluation was performed on a limited, small-scale medical corpus.
 - Ground-truth evaluation answers were manually written and curated.
@@ -197,20 +197,6 @@ streamlit run frontend/streamlit_app.py
 
 ---
 
-## 📖 Citation
-
-If you use this project in your research, please cite it as:
-
-```bibtex
-@software{medical_rag_benchmark_2026,
-  author = {Adnaan},
-  title = {Medical Literature RAG Benchmark},
-  year = {2026},
-  publisher = {GitHub},
-  journal = {GitHub repository},
-  howpublished = {\url{https://github.com/adnaan512/medical-rag-benchmark}}
-}
-```
 
 ---
 
@@ -220,7 +206,7 @@ This project is licensed under the MIT License.
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [PyMuPDF](https://pymupdf.readthedocs.io/)
 - [Qdrant](https://qdrant.tech/)
