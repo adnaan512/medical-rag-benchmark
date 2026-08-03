@@ -40,9 +40,19 @@ class RetrievedChunk:
 class VectorStore:
     def __init__(self):
         settings = get_settings()
-        self.client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
+        self._url = settings.qdrant_url
+        self._api_key = settings.qdrant_api_key
+        self.client = QdrantClient(url=self._url, api_key=self._api_key)
+
+    def _reconnect(self) -> None:
+        """Recreate the client if Qdrant restarted (stale lru_cache connection)."""
+        try:
+            self.client.get_collections()          # lightweight ping
+        except Exception:
+            self.client = QdrantClient(url=self._url, api_key=self._api_key)
 
     def ensure_collection(self, embedding_model: str, dim: int) -> str:
+        self._reconnect()
         name = collection_name_for(embedding_model)
         existing = {c.name for c in self.client.get_collections().collections}
         if name not in existing:
