@@ -9,6 +9,11 @@ answer faithfulness.
 retrieval quality and answer faithfulness in a medical literature RAG
 system?*
 
+### Screenshots
+![Indexing UI](results/indexing.PNG)
+
+![Q&A Interface](results/answer.PNG)
+
 ---
 
 ## 1. Architecture
@@ -216,6 +221,8 @@ meaningful).
 ## 5. Experimental Results (Benchmark)
 
 After ingesting the medical literature corpus and evaluating the RAG pipeline using a local **Qwen3 8B Instruct** model as the judge LLM, the following results were obtained across the three tested embedding models.
+
+![Benchmark Results](results/benchmark_chart.png)
 
 | Embedding Model | Recall@5 | Faithfulness | Answer Correctness | Hallucination Rate |
 |---|---|---|---|---|
