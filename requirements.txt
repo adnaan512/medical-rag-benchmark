@@ -14,22 +14,24 @@ sentence-transformers==3.1.1
 qdrant-client==1.11.1
 torch>=2.2.0
 
-# --- Orchestration ---
-langchain==0.3.1
-langchain-community==0.3.1
-langchain-openai==0.2.0
-
 # --- LLM client (OpenAI-compatible, points at vLLM/Ollama serving Qwen 3 8B) ---
-openai==1.51.0
+openai>=1.51.0
+
+# --- Orchestration ---
+# langchain & langchain-community are NOT imported directly in any source file.
+# ragas pulls in compatible versions automatically as transitive dependencies.
+# Only langchain-openai is needed directly (used in evaluation/ragas_eval.py).
+langchain-openai>=0.2.0
 
 # --- Evaluation ---
-# ragas 0.2.x is compatible with the langchain 0.3.x / langchain-openai 0.2.x stack.
-# ragas 0.1.x was NOT (it required langchain<0.2.0, conflicting with langchain-community 0.3.x).
-ragas==0.2.6
-datasets==2.21.0
-pandas==2.2.2
-matplotlib==3.9.2
+# ragas>=0.2.0 resolves cleanly with langchain-openai>=0.2.0.
+# Pinning exact langchain/langchain-community versions alongside ragas causes
+# ResolutionImpossible conflicts — so we let pip resolve them via ragas's own deps.
+ragas>=0.2.0
+datasets>=2.21.0
+pandas>=2.2.0
+matplotlib>=3.9.0
 
 # --- Frontend ---
-streamlit==1.38.0
-requests==2.32.3
+streamlit>=1.38.0
+requests>=2.32.0
