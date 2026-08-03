@@ -25,7 +25,7 @@ data/uploads/*
 
 # Model cache (large, downloaded at runtime)
 .cache/
-models/
+/models/
 
 # Qdrant local storage
 qdrant_storage/
