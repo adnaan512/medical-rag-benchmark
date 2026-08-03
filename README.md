@@ -1,12 +1,12 @@
 #  Medical  RAG Benchmark
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688.svg)](https://fastapi.tiangolo.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.38-FF4B4B.svg)](https://streamlit.io)
-[![Qdrant](https://img.shields.io/badge/Qdrant-Vector_DB-ff5252.svg)](https://qdrant.tech)
-[![SentenceTransformers](https://img.shields.io/badge/Sentence_Transformers-HuggingFace-F9AB00.svg)](https://huggingface.co)
-[![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED.svg)](https://docker.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688)](https://fastapi.tiangolo.com)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.38-FF4B4B)](https://streamlit.io)
+[![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-red)](https://qdrant.tech)
+[![SentenceTransformers](https://img.shields.io/badge/Sentence%20Transformers-HuggingFace-orange)](https://sbert.net)
+[![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)](https://docker.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
 A research-grade Retrieval-Augmented Generation (RAG) system for medical literature that compares embedding models on retrieval quality and answer faithfulness using PubMed papers, Qdrant, Qwen3, and RAGAS.
 
