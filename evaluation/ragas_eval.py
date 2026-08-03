@@ -85,6 +85,13 @@ def _score_with_ragas(data: dict) -> dict:
 
     settings = get_settings()
 
+    # ragas 0.2.15 creates an internal OpenAI client during metric initialisation
+    # that checks OPENAI_API_KEY BEFORE our custom judge LLM is applied.
+    # Redirect all ragas-internal OpenAI calls to local Ollama so no real
+    # OpenAI key is ever required.
+    os.environ.setdefault("OPENAI_API_KEY", settings.llm_api_key)
+    os.environ.setdefault("OPENAI_BASE_URL", settings.llm_api_base)
+
     # Point RAGAS's judge at local Qwen3 8B (Ollama) — no OpenAI key needed.
     judge_llm = LangchainLLMWrapper(
         ChatOpenAI(
