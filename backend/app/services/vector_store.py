@@ -40,14 +40,31 @@ class RetrievedChunk:
 class VectorStore:
     def __init__(self):
         settings = get_settings()
-        self._url = settings.qdrant_url
-        self._api_key = settings.qdrant_api_key
-        self.client = QdrantClient(url=self._url, api_key=self._api_key)
+        url = settings.qdrant_url or ""
+        api_key = settings.qdrant_api_key or None
+
+        # ── Local-disk / in-memory mode ───────────────────────────────────────
+        # If QDRANT_URL is a filesystem path (e.g. /content/qdrant_local) or
+        # the special token ":memory:", use the embedded Qdrant client.
+        # No separate qdrant server process is needed — eliminates all
+        # "Connection refused" crashes on memory-constrained runtimes (Colab).
+        if url == ":memory:" or (url and not url.startswith("http")):
+            path = None if url == ":memory:" else url
+            self._local = True
+            self.client = QdrantClient(path=path)
+        else:
+            # ── Remote HTTP server mode ───────────────────────────────────────
+            self._local = False
+            self.client = QdrantClient(url=url, api_key=api_key)
+            self._url = url
+            self._api_key = api_key
 
     def _reconnect(self) -> None:
-        """Recreate the client if Qdrant restarted (stale lru_cache connection)."""
+        """No-op in local mode. Reconnects remote client if connection dropped."""
+        if self._local:
+            return
         try:
-            self.client.get_collections()          # lightweight ping
+            self.client.get_collections()
         except Exception:
             self.client = QdrantClient(url=self._url, api_key=self._api_key)
 
@@ -61,6 +78,7 @@ class VectorStore:
                 vectors_config=qmodels.VectorParams(size=dim, distance=qmodels.Distance.COSINE),
             )
         return name
+
 
     def upsert_chunks(
         self,
