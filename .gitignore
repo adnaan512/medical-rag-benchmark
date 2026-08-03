@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Uploads (user data, not code)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Model cache (large, downloaded at runtime)
+.cache/
+models/
+
+# Qdrant local storage
+qdrant_storage/
+
+# Generated results (charts & reports generated at runtime)
+results/charts/*.png
+results/embedding_comparison_2*.csv
+results/evaluation_report.md
+
+# Keep illustrative/template results for README reference
+!results/embedding_comparison_ILLUSTRATIVE.csv
+!results/evaluation_report_ILLUSTRATIVE.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+uvicorn.log

@@ -1,0 +1,32 @@
+# --- Backend ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# --- PDF processing ---
+pymupdf==1.24.10
+tiktoken==0.7.0
+
+# --- Embeddings & vector store ---
+sentence-transformers==3.1.1
+qdrant-client==1.11.1
+torch>=2.2.0
+
+# --- Orchestration ---
+langchain==0.3.1
+langchain-community==0.3.1
+
+# --- LLM client (OpenAI-compatible, points at vLLM/Ollama serving Qwen 3 8B) ---
+openai==1.51.0
+
+# --- Evaluation ---
+ragas==0.1.20
+datasets==2.21.0
+pandas==2.2.2
+matplotlib==3.9.2
+
+# --- Frontend ---
+streamlit==1.38.0
+requests==2.32.3

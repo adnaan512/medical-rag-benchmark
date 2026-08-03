@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What was the primary outcome measured in the study?",
+    "ground_truth": "Replace with the human-written reference answer, grounded in the ingested papers."
+  },
+  {
+    "question": "What sample size and inclusion criteria did the study use?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What adverse events were reported and at what frequency?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "How did the treatment group's results compare to the control group?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What limitations did the authors acknowledge about their methodology?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What statistical methods were used to analyze the results?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What follow-up duration was used in the study?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What dosage or intervention protocol was administered?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "Did the study report any statistically significant findings, and what were they?",
+    "ground_truth": "Replace with the human-written reference answer."
+  },
+  {
+    "question": "What conclusions did the authors draw about clinical relevance?",
+    "ground_truth": "Replace with the human-written reference answer."
+  }
+]
