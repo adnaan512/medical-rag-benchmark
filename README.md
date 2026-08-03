@@ -80,24 +80,41 @@ How do different embedding models influence retrieval quality and answer faithfu
 
 ### Architecture Diagram
 
-```text
-┌────────────────┐        ┌───────────────────────────────────────────┐
-│   Streamlit    │  HTTP  │                FastAPI backend            │
-│   frontend     │◄──────►│                                           │
-│  - upload PDFs │        │  /ingest   → PyMuPDF extract → chunker    │
-│  - ask queries │        │              → embed (model X) → Qdrant   │
-│  - dashboard   │        │  /query    → embed query → Qdrant search  │
-└────────────────┘        │              → Qwen3-8B-Instruct → answer │
-                          │  /evaluate → Custom RAGAS loop            │
-                          └───────────────────┬───────────────────────┘
-                                              │
-                   ┌──────────────────────────┼───────────────────────┐
-                   │                          │                       │
-            ┌────────────┐            ┌────────────────┐      ┌──────────────┐
-            │   Qdrant   │            │ Embedding models│      │ Qwen 3 8B    │
-            │ (1 index   │            │ (sentence-     │      │ Instruct     │
-            │ per model) │            │  transformers) │      │ (Local API)  │
-            └────────────┘            └────────────────┘      └──────────────┘
+```mermaid
+graph TD
+    ST["Streamlit Frontend<br/>(Upload, Queries, Dashboard)"]
+
+    subgraph Backend ["FastAPI Backend"]
+        INGEST["/ingest endpoint"]
+        QUERY["/query endpoint"]
+        EVAL["/evaluate endpoint"]
+
+        EXTRACT["PyMuPDF Extract & Chunker"]
+        EMBED["Embedding Engine"]
+        SEARCH["Qdrant Search"]
+        GEN["Qwen3 Answer Gen"]
+        RAGAS["Custom RAGAS Loop"]
+    end
+
+    subgraph Infrastructure ["Infrastructure"]
+        QDRANT[("Qdrant Vector DB<br/>(1 index per model)")]
+        MODELS["Embedding Models<br/>(sentence-transformers)"]
+        LLM["Qwen 3 8B Instruct<br/>(Local API)"]
+    end
+
+    ST <-->|HTTP POST| INGEST
+    ST <-->|HTTP POST| QUERY
+    ST <-->|HTTP POST| EVAL
+
+    INGEST --> EXTRACT --> EMBED --> QDRANT
+    QUERY --> EMBED_Q["Embed Query"] --> SEARCH --> GEN
+    EVAL --> RAGAS
+
+    EMBED -.-> MODELS
+    EMBED_Q -.-> MODELS
+    SEARCH -.-> QDRANT
+    GEN -.-> LLM
+    RAGAS -.-> LLM
 ```
 
 ---
