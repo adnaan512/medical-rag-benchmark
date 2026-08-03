@@ -1,0 +1,4 @@
+embedding_model,recall_at_5,faithfulness,answer_correctness,hallucination_rate
+BAAI/bge-large-en-v1.5,0.4,0.5,0.5,0.5
+intfloat/e5-large-v2,0.44,0.5,0.5,0.5
+all-MiniLM-L6-v2,0.42,0.42,0.5,0.58
