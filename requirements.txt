@@ -24,10 +24,10 @@ openai>=1.51.0
 langchain-openai>=0.2.0
 
 # --- Evaluation ---
-# ragas>=0.2.0 resolves cleanly with langchain-openai>=0.2.0.
-# Pinning exact langchain/langchain-community versions alongside ragas causes
-# ResolutionImpossible conflicts — so we let pip resolve them via ragas's own deps.
-ragas>=0.2.0
+# ragas 0.1.x uses langchain.callbacks which was removed in langchain 0.3.x.
+# Pin to 0.2.x which is compatible with the full langchain 0.3.x ecosystem.
+ragas>=0.2.0,<0.3.0
+langchain-core>=0.3.0
 datasets>=2.21.0
 pandas>=2.2.0
 matplotlib>=3.9.0
