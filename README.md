@@ -4,7 +4,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688)](https://fastapi.tiangolo.com)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.38-FF4B4B)](https://streamlit.io)
 [![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-red)](https://qdrant.tech)
-[![SentenceTransformers](https://img.shields.io/badge/Sentence%20Transformers-HuggingFace-orange)](https://sbert.net)
+[![Sentence Transformers](https://img.shields.io/badge/Sentence_Transformers-F9AB00?logo=huggingface&logoColor=white)](https://sbert.net)
 [![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)](https://docker.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
 
