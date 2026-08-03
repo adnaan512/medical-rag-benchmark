@@ -1,7 +1,17 @@
+import sys
+from pathlib import Path
+
+# Add the project root (one level above backend/) to sys.path so that
+# `from evaluation.ragas_eval import ...` works inside routes_eval.py
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import routes_eval, routes_ingest, routes_query
+
 
 app = FastAPI(
     title="Medical Literature RAG API",
