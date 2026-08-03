@@ -17,12 +17,15 @@ torch>=2.2.0
 # --- Orchestration ---
 langchain==0.3.1
 langchain-community==0.3.1
+langchain-openai==0.2.0
 
 # --- LLM client (OpenAI-compatible, points at vLLM/Ollama serving Qwen 3 8B) ---
 openai==1.51.0
 
 # --- Evaluation ---
-ragas==0.1.20
+# ragas 0.2.x is compatible with the langchain 0.3.x / langchain-openai 0.2.x stack.
+# ragas 0.1.x was NOT (it required langchain<0.2.0, conflicting with langchain-community 0.3.x).
+ragas==0.2.6
 datasets==2.21.0
 pandas==2.2.2
 matplotlib==3.9.2

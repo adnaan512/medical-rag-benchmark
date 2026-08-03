@@ -1,23 +1,26 @@
 """
-RAGAS evaluation harness.
+RAGAS evaluation harness — updated for ragas 0.2.x.
 
 For each embedding model under test, this module:
   1. Runs every question in the evaluation set through the live RAG
      pipeline (retrieval + Qwen 3 8B Instruct generation).
-  2. Assembles a RAGAS-compatible dataset (question, answer, retrieved
-     contexts, ground-truth reference answer).
+  2. Assembles a RAGAS-compatible dataset.
   3. Scores the run with four metrics:
-       - Recall@5              -> RAGAS `context_recall` at k=5
-       - Faithfulness          -> RAGAS `faithfulness`
-       - Answer Correctness    -> RAGAS `answer_correctness`
-       - Hallucination Rate    -> 1 - faithfulness (unsupported-claim rate;
-                                   see note in `_hallucination_rate`)
+       - Recall@5              -> RAGAS ContextRecall  at k=5
+       - Faithfulness          -> RAGAS Faithfulness
+       - Answer Correctness    -> RAGAS AnswerCorrectness
+       - Hallucination Rate    -> 1 - faithfulness (unsupported-claim rate)
+
+ragas 0.2.x field names (breaking change from 0.1.x):
+  question     -> user_input
+  answer       -> response
+  contexts     -> retrieved_contexts  (list[list[str]])
+  ground_truth -> reference
 
 The eval set format (JSON) is a list of objects:
     {
       "question": "...",
-      "ground_truth": "...",       # reference answer written by a human
-      "reference_context": "..."   # (optional) ideal passage, for context_recall
+      "ground_truth": "..."   # reference answer written by a human
     }
 See data/sample_eval_set/eval_questions.json for a template.
 """
@@ -38,11 +41,8 @@ def _load_eval_set(path: str) -> list[dict]:
 
 
 def _hallucination_rate(faithfulness_scores: list[float]) -> float:
-    """RAGAS' `faithfulness` metric is the fraction of claims in the
-    generated answer that ARE supported by the retrieved context. Its
-    complement is a direct, well-established proxy for the hallucination
-    rate (fraction of unsupported claims), so we derive it rather than
-    re-implementing a second NLI-based checker."""
+    """RAGAS Faithfulness = fraction of claims supported by context.
+    Its complement is the hallucination rate (fraction of unsupported claims)."""
     if not faithfulness_scores:
         return float("nan")
     avg_faithfulness = sum(faithfulness_scores) / len(faithfulness_scores)
@@ -51,41 +51,61 @@ def _hallucination_rate(faithfulness_scores: list[float]) -> float:
 
 def _run_pipeline_for_model(
     pipeline: RagPipeline, embedding_model: str, eval_set: list[dict], top_k: int
-) -> pd.DataFrame:
-    rows = []
+) -> dict:
+    """Returns a dict of lists ready for datasets.Dataset.from_dict()."""
+    user_inputs, responses, retrieved_contexts, references = [], [], [], []
+
     for item in eval_set:
         question = item["question"]
         result = pipeline.query(question, embedding_model=embedding_model, top_k=top_k)
-        rows.append(
-            {
-                "question": question,
-                "answer": result.answer,
-                "contexts": [c.text for c in result.citations],
-                "ground_truth": item.get("ground_truth", ""),
-                "reference": item.get("ground_truth", ""),
-            }
-        )
-    return pd.DataFrame(rows)
+        user_inputs.append(question)
+        responses.append(result.answer)
+        # retrieved_contexts must be list[list[str]] in ragas 0.2.x
+        retrieved_contexts.append([c.text for c in result.citations])
+        references.append(item.get("ground_truth", ""))
+
+    return {
+        "user_input": user_inputs,
+        "response": responses,
+        "retrieved_contexts": retrieved_contexts,
+        "reference": references,
+    }
 
 
-def _score_with_ragas(df: pd.DataFrame) -> dict:
-    """Runs the RAGAS metric suite. Import is local so the rest of the
-    application does not require RAGAS/its LLM-judge dependencies unless
-    an evaluation run is actually requested."""
+def _score_with_ragas(data: dict) -> dict:
+    """Runs the RAGAS 0.2.x metric suite using local Qwen3 8B as judge LLM.
+    Imported lazily so RAGAS's heavy dependency tree is only loaded during
+    evaluation runs, not during normal ingest/query traffic."""
     from datasets import Dataset
     from ragas import evaluate
-    from ragas.metrics import answer_correctness, context_recall, faithfulness
+    from ragas.metrics import AnswerCorrectness, ContextRecall, Faithfulness
+    from ragas.llms import LangchainLLMWrapper
+    from langchain_openai import ChatOpenAI
+    from app.config import get_settings
 
-    dataset = Dataset.from_pandas(df)
+    settings = get_settings()
+
+    # Point RAGAS's judge at local Qwen3 8B (Ollama) — no OpenAI key needed.
+    judge_llm = LangchainLLMWrapper(
+        ChatOpenAI(
+            base_url=settings.llm_api_base,
+            api_key=settings.llm_api_key,
+            model=settings.llm_model_name,
+            temperature=0,
+        )
+    )
+
+    dataset = Dataset.from_dict(data)
     result = evaluate(
-        dataset,
-        metrics=[context_recall, faithfulness, answer_correctness],
+        dataset=dataset,
+        metrics=[ContextRecall(), Faithfulness(), AnswerCorrectness()],
+        llm=judge_llm,
     )
     scores = result.to_pandas()
 
     return {
-        "recall_at_5": round(float(scores["context_recall"].mean()), 4),
-        "faithfulness": round(float(scores["faithfulness"].mean()), 4),
+        "recall_at_5":        round(float(scores["context_recall"].mean()), 4),
+        "faithfulness":       round(float(scores["faithfulness"].mean()), 4),
         "answer_correctness": round(float(scores["answer_correctness"].mean()), 4),
         "hallucination_rate": _hallucination_rate(scores["faithfulness"].tolist()),
     }
@@ -103,8 +123,8 @@ def evaluate_embedding_models(
 
     rows = []
     for embedding_model in embedding_models:
-        df = _run_pipeline_for_model(pipeline, embedding_model, eval_set, top_k)
-        scores = _score_with_ragas(df)
+        data = _run_pipeline_for_model(pipeline, embedding_model, eval_set, top_k)
+        scores = _score_with_ragas(data)
         rows.append({"embedding_model": embedding_model, **scores})
 
     results_df = pd.DataFrame(rows)

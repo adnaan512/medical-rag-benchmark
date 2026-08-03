@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import shutil
 import uuid
+from functools import lru_cache
 
 from fastapi import APIRouter, File, HTTPException, UploadFile, Form
 
@@ -11,7 +12,12 @@ from app.core.rag_pipeline import RagPipeline
 from app.models.schemas import IngestResponse
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
-pipeline = RagPipeline()
+
+
+@lru_cache
+def get_pipeline() -> RagPipeline:
+    """Lazily initialised so Qdrant doesn't need to be reachable at import time."""
+    return RagPipeline()
 
 
 @router.post("", response_model=IngestResponse)
@@ -30,8 +36,12 @@ async def ingest_pdf(
         shutil.copyfileobj(file.file, f)
 
     try:
-        result = pipeline.ingest(tmp_path, filename=file.filename, embedding_model=embedding_model)
+        result = get_pipeline().ingest(tmp_path, filename=file.filename, embedding_model=embedding_model)
     except KeyError:
         raise HTTPException(status_code=400, detail=f"Unsupported embedding model: {embedding_model}")
+    finally:
+        # Always clean up the temp file — prevents disk bloat on repeated uploads
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
 
     return result
